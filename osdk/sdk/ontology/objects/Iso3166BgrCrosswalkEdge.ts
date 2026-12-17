@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProcurementTender } from './ProcurementTender.js';
+import type { Iso3166BgrConceptNode } from './Iso3166BgrConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,27 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ComplianceRule {
+export namespace Iso3166BgrCrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'effectiveDate'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isMandatory'
-    | 'ruleId'
-    | 'ruleName'
-    | 'severity'
-    | 'statuteReference'
-    | 'tenderId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly tender: $SingleLinkAccessor<ProcurementTender>;
+    readonly sourceConcept: $SingleLinkAccessor<Iso3166BgrConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -45,9 +58,9 @@ export namespace ComplianceRule {
     /**
      *   property status: active
      *
-     *   display name: 'EffectiveDate'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly effectiveDate: $PropType['timestamp'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -69,39 +82,33 @@ export namespace ComplianceRule {
     /**
      *   property status: active
      *
-     *   display name: 'IsMandatory'
+     *   display name: 'MappingRelation'
      */
-    readonly isMandatory: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuleId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly ruleId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuleName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly ruleName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Severity'
+     *   display name: 'TargetConceptCode'
      */
-    readonly severity: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StatuteReference'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly statuteReference: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TenderId'
-     */
-    readonly tenderId: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +124,35 @@ export namespace ComplianceRule {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ComplianceRule, ComplianceRule.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166BgrCrosswalkEdge, Iso3166BgrCrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ComplianceRule.Props = keyof ComplianceRule.Props,
-  > = $Osdk.Instance<ComplianceRule, OPTIONS, K>;
+    K extends keyof Iso3166BgrCrosswalkEdge.Props = keyof Iso3166BgrCrosswalkEdge.Props,
+  > = $Osdk.Instance<Iso3166BgrCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ComplianceRule.Props = keyof ComplianceRule.Props,
+    K extends keyof Iso3166BgrCrosswalkEdge.Props = keyof Iso3166BgrCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ComplianceRule extends $ObjectTypeDefinition {
+export interface Iso3166BgrCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ComplianceRule';
-  primaryKeyApiName: 'ruleId';
+  apiName: 'Iso3166BgrCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ComplianceRule.ObjectSet;
-    props: ComplianceRule.Props;
-    linksType: ComplianceRule.Links;
-    strictProps: ComplianceRule.StrictProps;
-    requiredProps: 'ruleId';
-    apiName: 'ComplianceRule';
-    description: 'A regulatory rule derived from Bulgarian statutes (ZOP, ZAK, DDV) that governs eligibility or conduct in public procurement.';
-    displayName: 'Compliance Rule';
+    objectSet: Iso3166BgrCrosswalkEdge.ObjectSet;
+    props: Iso3166BgrCrosswalkEdge.Props;
+    linksType: Iso3166BgrCrosswalkEdge.Links;
+    strictProps: Iso3166BgrCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Iso3166BgrCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISO3166-BGR concepts to external registries.';
+    displayName: 'ISO3166-BGR Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,18 +160,30 @@ export interface ComplianceRule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      tender: $ObjectMetadata.Link<ProcurementTender, false>;
+      sourceConcept: $ObjectMetadata.Link<Iso3166BgrConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'ruleId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -174,9 +193,9 @@ export interface ComplianceRule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EffectiveDate'
+       *   display name: 'CrosswalkEdgeId'
        */
-      effectiveDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,39 +217,33 @@ export interface ComplianceRule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsMandatory'
+       *   display name: 'MappingRelation'
        */
-      isMandatory: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleId'
+       *   display name: 'OntologyVerificationState'
        */
-      ruleId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleName'
+       *   display name: 'RepositoryAnchorId'
        */
-      ruleName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Severity'
+       *   display name: 'TargetConceptCode'
        */
-      severity: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StatuteReference'
+       *   display name: 'TargetSchemeCode'
        */
-      statuteReference: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TenderId'
-       */
-      tenderId: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +257,21 @@ export interface ComplianceRule extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ComplianceRule';
+    rid: 'ri.Iso3166BgrCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'ruleId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ComplianceRule = {
+export const Iso3166BgrCrosswalkEdge = {
   type: 'object',
-  apiName: 'ComplianceRule',
+  apiName: 'Iso3166BgrCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'ruleId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ComplianceRule',
+    rid: 'ri.Iso3166BgrCrosswalkEdge',
   },
-} satisfies ComplianceRule & { internalDoNotUseMetadata: { rid: string } } as ComplianceRule;
+} satisfies Iso3166BgrCrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Iso3166BgrCrosswalkEdge;

@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { OperatorEntity } from './OperatorEntity.js';
+import type { Iso3166BgrSchemeEntry } from './Iso3166BgrSchemeEntry.js';
+import type { Iso3166BgrCrosswalkEdge } from './Iso3166BgrCrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +16,54 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RegistrationRecord {
+export namespace Iso3166BgrConceptNode {
   export type PropertyKeys =
-    | 'approvalDate'
-    | 'authorityName'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'operatorId'
-    | 'registrationId'
-    | 'registrationType'
-    | 'status'
-    | 'submissionDate'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly operator: $SingleLinkAccessor<OperatorEntity>;
+    readonly crosswalkEdges: Iso3166BgrCrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166BgrSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ApprovalDate'
+     *   display name: 'CanonicalLabel'
      */
-    readonly approvalDate: $PropType['timestamp'] | undefined;
+    readonly canonicalLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AuthorityName'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly authorityName: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClassificationCode'
+     */
+    readonly classificationCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -75,33 +91,33 @@ export namespace RegistrationRecord {
     /**
      *   property status: active
      *
-     *   display name: 'OperatorId'
+     *   display name: 'HierarchyDepth'
      */
-    readonly operatorId: $PropType['string'] | undefined;
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly registrationId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationType'
+     *   display name: 'ParentConceptCode'
      */
-    readonly registrationType: $PropType['string'] | undefined;
+    readonly parentConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubmissionDate'
+     *   display name: 'SchemeEntryId'
      */
-    readonly submissionDate: $PropType['timestamp'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +133,35 @@ export namespace RegistrationRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RegistrationRecord, RegistrationRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166BgrConceptNode, Iso3166BgrConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RegistrationRecord.Props = keyof RegistrationRecord.Props,
-  > = $Osdk.Instance<RegistrationRecord, OPTIONS, K>;
+    K extends keyof Iso3166BgrConceptNode.Props = keyof Iso3166BgrConceptNode.Props,
+  > = $Osdk.Instance<Iso3166BgrConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RegistrationRecord.Props = keyof RegistrationRecord.Props,
+    K extends keyof Iso3166BgrConceptNode.Props = keyof Iso3166BgrConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RegistrationRecord extends $ObjectTypeDefinition {
+export interface Iso3166BgrConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RegistrationRecord';
-  primaryKeyApiName: 'registrationId';
+  apiName: 'Iso3166BgrConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RegistrationRecord.ObjectSet;
-    props: RegistrationRecord.Props;
-    linksType: RegistrationRecord.Links;
-    strictProps: RegistrationRecord.StrictProps;
-    requiredProps: 'registrationId';
-    apiName: 'RegistrationRecord';
-    description: 'A record of a business, tax, or procurement registration filed with a Bulgarian authority (Registry Agency, NRA, or CAIS EOP).';
-    displayName: 'Registration Record';
+    objectSet: Iso3166BgrConceptNode.ObjectSet;
+    props: Iso3166BgrConceptNode.Props;
+    linksType: Iso3166BgrConceptNode.Links;
+    strictProps: Iso3166BgrConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'Iso3166BgrConceptNode';
+    description: 'Deterministic classification node implementing oac.KuniChiikiBunrui.';
+    displayName: 'ISO3166-BGR Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +169,43 @@ export interface RegistrationRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      operator: $ObjectMetadata.Link<OperatorEntity, false>;
+      crosswalkEdges: $ObjectMetadata.Link<Iso3166BgrCrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166BgrSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'registrationId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ApprovalDate'
+       *   display name: 'CanonicalLabel'
        */
-      approvalDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AuthorityName'
+       *   display name: 'CanonicalTargetId'
        */
-      authorityName: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClassificationCode'
+       */
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +233,33 @@ export interface RegistrationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OperatorId'
+       *   display name: 'HierarchyDepth'
        */
-      operatorId: $PropertyDef<'string', 'nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationId'
+       *   display name: 'OntologyVerificationState'
        */
-      registrationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationType'
+       *   display name: 'ParentConceptCode'
        */
-      registrationType: $PropertyDef<'string', 'nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'RepositoryAnchorId'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubmissionDate'
+       *   display name: 'SchemeEntryId'
        */
-      submissionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +273,21 @@ export interface RegistrationRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.RegistrationRecord';
+    rid: 'ri.Iso3166BgrConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'registrationId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RegistrationRecord = {
+export const Iso3166BgrConceptNode = {
   type: 'object',
-  apiName: 'RegistrationRecord',
+  apiName: 'Iso3166BgrConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'registrationId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RegistrationRecord',
+    rid: 'ri.Iso3166BgrConceptNode',
   },
-} satisfies RegistrationRecord & { internalDoNotUseMetadata: { rid: string } } as RegistrationRecord;
+} satisfies Iso3166BgrConceptNode & { internalDoNotUseMetadata: { rid: string } } as Iso3166BgrConceptNode;

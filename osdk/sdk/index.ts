@@ -1,22 +1,16 @@
-export {
-  fileRegistrationRecord,
-  registerOperatorEntity,
-  runComplianceAudit,
-  submitTenderParticipation,
-  updateProcurementPhase,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  ComplianceAudit,
-  ComplianceRule,
-  OperatorEntity,
-  ProcurementPhase,
-  ProcurementTender,
-  RegistrationRecord,
+  RepositoryAnchor,
+  Iso3166BgrConceptNode,
+  Iso3166BgrCrosswalkEdge,
+  Iso3166BgrReceipt,
+  Iso3166BgrSchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
